@@ -10,10 +10,12 @@ allure-results
 allure-report
 
 # testing artifacts
-*.html
-*.json
+browser-state.json
 videos
 tracing
 playwright_courses.py
 playwright_registration.py
 playwright_registration_button.py
+chromium-webkit-firefox
+chromium-webkit
+webkit-firefox
