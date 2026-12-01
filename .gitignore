@@ -19,3 +19,9 @@ playwright_registration_button.py
 chromium-webkit-firefox
 chromium-webkit
 webkit-firefox
+
+# coverage
+coverage.html
+coverage-results
+coverage-report.json
+coverage-history.json
