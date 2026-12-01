@@ -1,10 +1,9 @@
 from playwright.sync_api import Locator, expect
 import allure
-from ui_coverage_tool import ActionType, SelectorType
+from ui_coverage_tool import ActionType
 
 from elements.base_element import BaseElement
 
-from elements.ui_coverage import tracker
 from tools.logger import get_logger
 
 logger = get_logger("TEXTAREA")
