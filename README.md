@@ -57,6 +57,20 @@ If you're running Playwright for the first time, you might need to install the r
 playwright install
 ```
 
+### Project Configuration
+
+The project uses Pydantic Settings to load configuration from the `.env` file located in the project root.
+
+You can customize the following settings:
+
+- `APP_URL` — the base URL of the application under test.
+- `HEADLESS` — whether browsers run in headless mode.
+- `BROWSERS` — the list of browsers used for testing.
+- `TEST_USER` — test user credentials.
+- `TEST_DATA` — paths to test data files.
+
+The default configuration is already provided in the `.env` file.
+
 ### Running the Tests with Allure Report Generation
 
 To run the tests and generate an Allure report, use the following command:
