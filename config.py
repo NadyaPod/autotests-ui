@@ -1,7 +1,7 @@
 from enum import Enum
 from typing import Self
 
-from pydantic import BaseModel, EmailStr, FilePath, HttpUrl, DirectoryPath
+from pydantic import BaseModel, DirectoryPath, EmailStr, FilePath, HttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -53,12 +53,11 @@ class Settings(BaseSettings):
 
         browser_state_file.touch(exist_ok=True)
 
-
         return cls(
             videos_dir=videos_dir,
             tracing_dir=tracing_dir,
             allure_results_dir=allure_results_dir,
-            browser_state_file=browser_state_file
+            browser_state_file=browser_state_file,
         )
 
     def get_base_url(self) -> str:

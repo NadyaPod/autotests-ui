@@ -1,11 +1,11 @@
 import re
 
-from playwright.sync_api import Page
 import allure
+from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
-from elements.text import Text
 from elements.button import Button
+from elements.text import Text
 
 
 class CoursesListToolbarViewComponent(BaseComponent):
@@ -22,7 +22,7 @@ class CoursesListToolbarViewComponent(BaseComponent):
     @allure.step("Check visible 'Courses' toolbar")
     def check_visible(self) -> None:
         self.title.check_visible()
-        self.title.check_have_text('Courses')
+        self.title.check_have_text("Courses")
 
         self.create_course_button.check_visible()
 

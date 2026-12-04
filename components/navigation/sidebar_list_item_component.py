@@ -1,7 +1,7 @@
-from typing import Pattern
+from re import Pattern
 
-from playwright.sync_api import Page
 import allure
+from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
 from elements.button import Button
@@ -29,4 +29,3 @@ class SidebarListItemComponent(BaseComponent):
     def navigate(self, expected_url: Pattern[str]) -> None:
         self.button.click()
         self.check_current_url(expected_url)
-

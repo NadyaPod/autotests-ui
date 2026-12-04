@@ -1,5 +1,5 @@
 import allure
-from playwright.sync_api import Page, Locator, expect
+from playwright.sync_api import Locator, Page, expect
 from ui_coverage_tool import ActionType, SelectorType
 
 from elements.ui_coverage import tracker
@@ -18,7 +18,7 @@ class BaseElement:
     def type_of(self) -> str:
         return "base element"
 
-    def get_locator(self, nth: int = 0, **kwargs) -> Locator:
+    def get_locator(self, nth: int = 0, **kwargs: str | int) -> Locator:
         locator = self.locator.format(**kwargs)
         step = f'Getting locator with "data-testid={locator}" at index "{nth}"'
 
@@ -26,10 +26,10 @@ class BaseElement:
             logger.info(step)
             return self.page.get_by_test_id(locator).nth(nth)
 
-    def get_raw_locator(self, nth: int = 0, **kwargs) -> str:
+    def get_raw_locator(self, nth: int = 0, **kwargs: str | int) -> str:
         return f"//*[@data-testid='{self.locator.format(**kwargs)}'][{nth + 1}]"
 
-    def click(self, nth: int = 0, **kwargs) -> None:
+    def click(self, nth: int = 0, **kwargs: str | int) -> None:
         step = f'Clicking {self.type_of} "{self.name}"'
 
         with allure.step(step):
@@ -39,14 +39,12 @@ class BaseElement:
 
         self.track_coverage(ActionType.CLICK, nth, **kwargs)
 
-    def track_coverage(self, action_type: ActionType, nth: int = 0, **kwargs):
+    def track_coverage(self, action_type: ActionType, nth: int = 0, **kwargs: str | int) -> None:
         tracker.track_coverage(
-            selector=self.get_raw_locator(nth, **kwargs),
-            action_type=action_type,
-            selector_type=SelectorType.XPATH
+            selector=self.get_raw_locator(nth, **kwargs), action_type=action_type, selector_type=SelectorType.XPATH
         )
 
-    def check_visible(self, nth: int = 0, **kwargs) -> None:
+    def check_visible(self, nth: int = 0, **kwargs: str | int) -> None:
         step = f'Checking that {self.type_of} "{self.name}" is visible'
 
         with allure.step(step):
@@ -56,7 +54,7 @@ class BaseElement:
 
         self.track_coverage(ActionType.VISIBLE, nth, **kwargs)
 
-    def check_have_text(self, text: str, nth: int = 0, **kwargs) -> None:
+    def check_have_text(self, text: str, nth: int = 0, **kwargs: str | int) -> None:
         step = f'Checking that {self.type_of} "{self.name}" has text "{text}"'
 
         with allure.step(step):

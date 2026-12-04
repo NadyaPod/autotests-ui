@@ -1,7 +1,8 @@
-import pytest
 import allure
+import pytest
 from allure_commons.types import Severity
 
+from config import settings
 from pages.authentication.login_page import LoginPage
 from pages.authentication.registration_page import RegistrationPage
 from pages.dashboard.dashboard_page import DashboardPage
@@ -10,7 +11,6 @@ from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
 from tools.routes import AppRoute
-from config import settings
 
 
 @pytest.mark.authorization
@@ -27,11 +27,10 @@ class TestAuthorization:
     @allure.title("User login with correct email and password")
     @allure.severity(Severity.BLOCKER)
     def test_successful_authorization(
-            self,
-            dashboard_page: DashboardPage,
-            registration_page: RegistrationPage,
-            login_page: LoginPage,
-
+        self,
+        dashboard_page: DashboardPage,
+        registration_page: RegistrationPage,
+        login_page: LoginPage,
     ) -> None:
         registration_page.visit(AppRoute.REGISTRATION)
         registration_page.registration_form.fill(
@@ -53,11 +52,14 @@ class TestAuthorization:
         dashboard_page.navbar.check_visible(username=settings.test_user.username)
         dashboard_page.sidebar.check_visible()
 
-    @pytest.mark.parametrize("email, password", [
-        ("user.name@gmail.com", "password"),
-        ("user.name@gmail.com", "  "),
-        ("  ", "password"),
-    ])
+    @pytest.mark.parametrize(
+        ("email", "password"),
+        [
+            ("user.name@gmail.com", "password"),
+            ("user.name@gmail.com", "  "),
+            ("  ", "password"),
+        ],
+    )
     @allure.tag(AllureTag.USER_LOGIN)
     @allure.title("User login with wrong email or password")
     @allure.severity(Severity.CRITICAL)
@@ -71,10 +73,9 @@ class TestAuthorization:
     @allure.title("Navigation from login page to registration page")
     @allure.severity(Severity.NORMAL)
     def test_navigate_from_authorization_to_registration(
-            self,
-            login_page: LoginPage,
-            registration_page: RegistrationPage,
-
+        self,
+        login_page: LoginPage,
+        registration_page: RegistrationPage,
     ) -> None:
         login_page.visit(AppRoute.LOGIN)
         login_page.click_registration_link()

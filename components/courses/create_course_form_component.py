@@ -1,5 +1,5 @@
-from playwright.sync_api import Page
 import allure
+from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
 from elements.input import Input
@@ -36,12 +36,12 @@ class CreateCourseFormComponent(BaseComponent):
 
     @allure.step("Fill in create course form")
     def fill(
-            self,
-            title: str,
-            estimated_time: str,
-            description: str,
-            max_score: str,
-            min_score: str,
+        self,
+        title: str,
+        estimated_time: str,
+        description: str,
+        max_score: str,
+        min_score: str,
     ) -> None:
         self.title_input.fill(title)
         self.title_input.check_have_value(value=title)
@@ -60,12 +60,12 @@ class CreateCourseFormComponent(BaseComponent):
 
     @allure.step("Check visible create course form")
     def check_visible(
-            self,
-            title: str,
-            estimated_time: str,
-            description: str,
-            max_score: str,
-            min_score: str,
+        self,
+        title: str,
+        estimated_time: str,
+        description: str,
+        max_score: str,
+        min_score: str,
     ) -> None:
         self.title_input.check_visible()
         self.title_input.check_have_value(value=title)

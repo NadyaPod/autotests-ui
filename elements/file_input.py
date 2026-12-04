@@ -13,7 +13,7 @@ class FileInput(BaseElement):
     def type_of(self) -> str:
         return "file input"
 
-    def set_input_files(self, file: str | Path, nth: int = 0, **kwargs) -> None:
+    def set_input_files(self, file: str | Path, nth: int = 0, **kwargs: str | int) -> None:
         step = f'Set file "{file}" to the {self.type_of} "{self.name}"'
 
         with allure.step(step):

@@ -1,4 +1,4 @@
-from typing import Pattern
+from re import Pattern
 
 import allure
 from playwright.sync_api import Page, expect

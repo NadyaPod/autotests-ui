@@ -1,15 +1,15 @@
-import pytest
 import allure
+import pytest
 from allure_commons.types import Severity
 
-from pages.courses.create_course_page import CreateCoursePage
+from config import settings
 from pages.courses.courses_list_page import CoursesListPage
+from pages.courses.create_course_page import CreateCoursePage
 from tools.allure.epics import AllureEpic
 from tools.allure.features import AllureFeature
 from tools.allure.stories import AllureStory
 from tools.allure.tags import AllureTag
 from tools.routes import AppRoute
-from config import settings
 
 
 @pytest.mark.courses

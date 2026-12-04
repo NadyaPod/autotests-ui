@@ -1,13 +1,13 @@
-import pytest
-from _pytest.fixtures import SubRequest
-from playwright.sync_api import Playwright, Page
 from collections.abc import Generator
 from typing import Any
 
-from tools.playwright.pages import initialize_playwright_page
-from pages.authentication.registration_page import RegistrationPage
+import pytest
+from _pytest.fixtures import SubRequest
+from playwright.sync_api import Page, Playwright
 
 from config import settings
+from pages.authentication.registration_page import RegistrationPage
+from tools.playwright.pages import initialize_playwright_page
 from tools.routes import AppRoute
 
 
@@ -31,7 +31,9 @@ def initialize_browser_state(playwright: Playwright) -> None:
 
 
 @pytest.fixture(params=settings.browsers)
-def page_with_state(initialize_browser_state, playwright: Playwright, request: SubRequest) -> Generator[Page, Any, None]:
+def page_with_state(
+    initialize_browser_state: None, playwright: Playwright, request: SubRequest
+) -> Generator[Page, Any, None]:
     yield from initialize_playwright_page(
         playwright,
         test_name=request.node.name,
@@ -42,8 +44,4 @@ def page_with_state(initialize_browser_state, playwright: Playwright, request: S
 
 @pytest.fixture(params=settings.browsers)
 def page(playwright: Playwright, request: SubRequest) -> Generator[Page, Any, None]:
-    yield from initialize_playwright_page(
-        playwright,
-        test_name=request.node.name,
-        browser_type=request.param
-    )
+    yield from initialize_playwright_page(playwright, test_name=request.node.name, browser_type=request.param)

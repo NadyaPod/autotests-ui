@@ -1,7 +1,7 @@
 import re
 
-from playwright.sync_api import Page
 import allure
+from playwright.sync_api import Page
 
 from components.base_component import BaseComponent
 from components.navigation.sidebar_list_item_component import SidebarListItemComponent
@@ -11,15 +11,15 @@ class SidebarComponent(BaseComponent):
     def __init__(self, page: Page) -> None:
         super().__init__(page)
 
-        self.logout_list_item = SidebarListItemComponent(page, 'logout')
-        self.courses_list_item = SidebarListItemComponent(page, 'courses')
-        self.dashboard_list_item = SidebarListItemComponent(page, 'dashboard')
+        self.logout_list_item = SidebarListItemComponent(page, "logout")
+        self.courses_list_item = SidebarListItemComponent(page, "courses")
+        self.dashboard_list_item = SidebarListItemComponent(page, "dashboard")
 
     @allure.step("Check visible sidebar")
     def check_visible(self) -> None:
-        self.logout_list_item.check_visible('Logout')
-        self.courses_list_item.check_visible('Courses')
-        self.dashboard_list_item.check_visible('Dashboard')
+        self.logout_list_item.check_visible("Logout")
+        self.courses_list_item.check_visible("Courses")
+        self.dashboard_list_item.check_visible("Dashboard")
 
     @allure.step("Click logout on sidebar")
     def click_logout(self) -> None:

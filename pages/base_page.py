@@ -1,7 +1,7 @@
-from typing import Pattern
+from re import Pattern
 
-from playwright.sync_api import Page, expect
 import allure
+from playwright.sync_api import Page, expect
 
 from tools.logger import get_logger
 
@@ -17,14 +17,14 @@ class BasePage:
 
         with allure.step(step):
             logger.info(step)
-            self.page.goto(url, wait_until='networkidle')
+            self.page.goto(url, wait_until="networkidle")
 
     def reload(self) -> None:
         step = f'Reloading page with url "{self.page.url}"'
 
         with allure.step(step):
             logger.info(step)
-            self.page.reload(wait_until='domcontentloaded')
+            self.page.reload(wait_until="domcontentloaded")
 
     def check_current_url(self, expected_url: Pattern[str]) -> None:
         step = f'Checking that current url matches pattern "{expected_url.pattern}"'
