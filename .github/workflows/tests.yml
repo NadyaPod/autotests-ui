@@ -47,16 +47,6 @@ jobs:
           uv sync --frozen
           uv run --frozen playwright install --with-deps
 
-      - name: Check credentials mapping
-        run: |
-          python -c "import os; print('EMAIL:', bool(os.getenv('TEST_USER__EMAIL')))"
-          python -c "import os; print('USERNAME:', bool(os.getenv('TEST_USER__USERNAME')))"
-          python -c "import os; print('PASSWORD:', bool(os.getenv('TEST_USER__PASSWORD')))"
-
-      - name: Check Pydantic configuration
-        run: |
-          uv run python -c "from config import settings; print('TestUser loaded:', settings.test_user is not None)"
-
       - name: Run Playwright tests with pytest and generate Allure results
         run: |
           uv run --frozen pytest -m regression --alluredir=allure-results --numprocesses 2
