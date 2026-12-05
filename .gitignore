@@ -10,7 +10,6 @@ allure-results
 allure-report
 
 # testing artifacts
-.env
 browser-state.json
 videos
 tracing
