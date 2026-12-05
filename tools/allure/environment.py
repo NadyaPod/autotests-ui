@@ -5,7 +5,7 @@ from config import settings
 
 
 def create_allure_environment_file() -> None:
-    env_data = [f"{key}={value}" for key, value in settings.model_dump().items()]
+    env_data = [f"{key}={value}" for key, value in settings.model_dump(exclude={"test_user"}).items()]
 
     system_data = [
         f"os_info={platform.system()}, {platform.release()}",
