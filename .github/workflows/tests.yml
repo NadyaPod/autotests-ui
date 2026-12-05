@@ -33,7 +33,6 @@ jobs:
     container:
       image: ghcr.io/astral-sh/uv:python3.12-trixie
 
-
     env:
       CI: "true"
       TEST_USER.EMAIL: ${{ secrets.TEST_USER_EMAIL }}
@@ -41,16 +40,6 @@ jobs:
       TEST_USER.PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
     steps:
-      - name: Check credentials availability
-        run: |
-          test -n "$TEST_USER_EMAIL" && echo "Email secret is available" || echo "Email secret is missing"
-          test -n "$TEST_USER_USERNAME" && echo "Username secret is available" || echo "Username secret is missing"
-          test -n "$TEST_USER_PASSWORD" && echo "Password secret is available" || echo "Password secret is missing"
-        env:
-          TEST_USER_EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-          TEST_USER_USERNAME: ${{ secrets.TEST_USER_USERNAME }}
-          TEST_USER_PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
-
       - name: Check out repository
         uses: actions/checkout@v4
 
@@ -58,6 +47,12 @@ jobs:
         run: |
           uv sync --frozen
           uv run --frozen playwright install --with-deps
+          
+      - name: Check environment variable mapping
+        run: |
+          python -c "import os; print('EMAIL:', bool(os.getenv('TEST_USER.EMAIL')))"
+          python -c "import os; print('USERNAME:', bool(os.getenv('TEST_USER.USERNAME')))"
+          python -c "import os; print('PASSWORD:', bool(os.getenv('TEST_USER.PASSWORD')))"
 
       - name: Run Playwright tests with pytest and generate Allure results
         run: |
