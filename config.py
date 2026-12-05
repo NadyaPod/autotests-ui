@@ -1,8 +1,11 @@
+import os
 from enum import Enum
 from typing import Self
 
 from pydantic import BaseModel, DirectoryPath, EmailStr, FilePath, HttpUrl
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ENV_FILE = ".env.ci" if os.getenv("CI", "").lower() == "true" else ".env"
 
 
 class Browser(str, Enum):
@@ -24,7 +27,7 @@ class TestData(BaseModel):
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
         extra="allow",
-        env_file=".env",
+        env_file=ENV_FILE,
         env_file_encoding="utf-8",
         env_nested_delimiter=".",
     )

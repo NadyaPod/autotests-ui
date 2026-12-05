@@ -33,6 +33,12 @@ jobs:
     container:
       image: ghcr.io/astral-sh/uv:python3.12-trixie
 
+    env:
+      CI: "true"
+      TEST_USER.EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER.USERNAME: ${{ secrets.TEST_USER_USERNAME }}
+      TEST_USER.PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
