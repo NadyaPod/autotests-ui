@@ -35,9 +35,9 @@ jobs:
 
     env:
       CI: "true"
-      TEST_USER.EMAIL: ${{ secrets.TEST_USER_EMAIL }}
-      TEST_USER.USERNAME: ${{ secrets.TEST_USER_USERNAME }}
-      TEST_USER.PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
+      TEST_USER__EMAIL: ${{ secrets.TEST_USER_EMAIL }}
+      TEST_USER__USERNAME: ${{ secrets.TEST_USER_USERNAME }}
+      TEST_USER__PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
 
     steps:
       - name: Check out repository
@@ -47,12 +47,16 @@ jobs:
         run: |
           uv sync --frozen
           uv run --frozen playwright install --with-deps
-          
-      - name: Check environment variable mapping
+
+      - name: Check credentials mapping
         run: |
-          python -c "import os; print('EMAIL:', bool(os.getenv('TEST_USER.EMAIL')))"
-          python -c "import os; print('USERNAME:', bool(os.getenv('TEST_USER.USERNAME')))"
-          python -c "import os; print('PASSWORD:', bool(os.getenv('TEST_USER.PASSWORD')))"
+          python -c "import os; print('EMAIL:', bool(os.getenv('TEST_USER__EMAIL')))"
+          python -c "import os; print('USERNAME:', bool(os.getenv('TEST_USER__USERNAME')))"
+          python -c "import os; print('PASSWORD:', bool(os.getenv('TEST_USER__PASSWORD')))"
+
+      - name: Check Pydantic configuration
+        run: |
+          uv run python -c "from config import settings; print('TestUser loaded:', settings.test_user is not None)"
 
       - name: Run Playwright tests with pytest and generate Allure results
         run: |
