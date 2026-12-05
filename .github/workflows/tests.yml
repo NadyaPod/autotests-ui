@@ -34,7 +34,6 @@ jobs:
       image: ghcr.io/astral-sh/uv:python3.12-trixie
 
     env:
-      CI: "true"
       TEST_USER__EMAIL: ${{ secrets.TEST_USER_EMAIL }}
       TEST_USER__USERNAME: ${{ secrets.TEST_USER_USERNAME }}
       TEST_USER__PASSWORD: ${{ secrets.TEST_USER_PASSWORD }}
